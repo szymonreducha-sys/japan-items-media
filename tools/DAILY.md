@@ -11,7 +11,14 @@ Goal: once a day publish ONE new story on @japanitems.archive showing one produc
    (`?width=1000`), then run JS there to read it as a data URL and save the base64 to a file.
 3. **Render**: `python3 tools/make_story.py --image p.jpg --category <cat> --name "<short model name>" --out stories/<YYYY-MM-DD>/story.jpg`
    (deps: `pip install --break-system-packages "rembg[cpu]" scipy`; model isnet-general-use downloads from GitHub).
-   Look at the result before publishing; skip the product if the cut-out is bad.
+   **The photo must be perfect – owner's hard rule.** Before publishing, look at the whole story AND
+   at full-resolution crops (1:1, e.g. with PIL) of every edge of the product: body outline, neck,
+   headstock/ends, straps, thin parts. Reject the product (pick another, don't "fix" it) if there is
+   ANY: missing or cut-off part, dark/light halo or fringe along the outline, leftover background
+   (floor, table, box, hand), blur or visible upscaling, text/labels in the photo, odd shadow.
+   When in doubt, reject. Prefer photos where the product clearly contrasts with its background.
+   If no product in today's category passes, try the next category; if none passes at all, publish
+   nothing and tell the owner.
 4. **Push** to `main`, then wait ~30 s for raw.githubusercontent.com.
 5. **Publish** in the built-in browser on a `developers.facebook.com` tab (tokens live in that origin's
    localStorage: `ji_page_token`, `ji_ig_id`). POST `/{ig}/media` with `media_type=STORIES` and
